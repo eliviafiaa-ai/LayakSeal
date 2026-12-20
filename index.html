@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LayakSeal — Kelayakan Kredit UMKM Tanpa Membuka Omzet</title>
+<style>
+  :root{--bg:#0b1020;--card:#141b33;--line:#26305a;--text:#eef1ff;--muted:#9aa6d6;--accent:#f0b90b;--ok:#2ecc71;--bad:#ff6b6b}
+  *{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--text)}
+  header{padding:28px 20px 8px;max-width:1100px;margin:auto}
+  h1{margin:0;font-size:34px}h1 span{color:var(--accent)}
+  .sub{color:var(--muted);max-width:760px;line-height:1.55}
+  main{max-width:1100px;margin:auto;padding:16px 20px 48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .card h2{margin-top:0;font-size:20px}.card p{color:var(--muted);line-height:1.5;font-size:14px}
+  label{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px}
+  input{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:#0d1430;color:var(--text)}
+  button{margin-top:14px;width:100%;padding:12px;border:0;border-radius:10px;background:var(--accent);color:#111;font-weight:700;cursor:pointer}
+  button.secondary{background:#232e5c;color:var(--text)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  #bar{max-width:1100px;margin:auto;padding:8px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  #bar button{width:auto;margin:0;padding:10px 18px}
+  #status{color:var(--muted);font-size:14px;word-break:break-all}
+  #log{max-width:1100px;margin:0 auto 40px;padding:0 20px}
+  #log div{background:#0d1430;border:1px solid var(--line);border-radius:12px;padding:14px;white-space:pre-wrap;font:13px ui-monospace,monospace;min-height:54px}
+  .tier{font-size:15px;color:var(--text)}
+  .warn{color:var(--bad)}
+</style>
+  <script type="module" crossorigin src="/assets/index-BTEASsqS.js"></script>
+</head>
+<body>
+<header>
+  <h1>Layak<span>Seal</span></h1>
+  <p class="sub">Kelayakan kredit UMKM di BSC testnet tanpa membuka omzet. Omzet + lama usaha
+  dienkripsi di browser (Zama FHE), kontrak menghitung tier A/B/C secara homomorfik.
+  Pemberi pinjaman hanya melihat tier + plafon — tidak pernah omzetmu.</p>
+</header>
+<div id="bar">
+  <button id="connect">Hubungkan Wallet (BSC Testnet)</button>
+  <span id="status">Belum terhubung. Butuh tBNB testnet untuk gas.</span>
+</div>
+<main>
+  <section class="card">
+    <h2>🧑‍🌾 Peminjam</h2>
+    <p>Angka di bawah ini dienkripsi lokal sebelum dikirim. Yang tercatat on-chain hanya ciphertext.</p>
+    <label>Omzet bulanan (mUSD)</label><input id="revenue" type="number" min="0" value="6500" />
+    <label>Lama usaha (bulan)</label><input id="months" type="number" min="0" value="30" />
+    <button id="submitProfile" disabled>Enkripsi &amp; Kirim Profil</button>
+    <button id="myTier" class="secondary" disabled>Lihat Tier Saya</button>
+    <p class="tier" id="myTierOut"></p>
+    <label>Alamat auditor (selective disclosure)</label><input id="auditorAddr" placeholder="0x…" />
+    <button id="grantAuditor" class="secondary" disabled>Beri Akses Auditor</button>
+    <label>Bayar pinjaman (mUSD)</label><input id="repayAmt" type="number" min="0" value="100" />
+    <button id="repay" class="secondary" disabled>Repay</button>
+  </section>
+  <section class="card">
+    <h2>🏦 Pemberi Pinjaman</h2>
+    <p>Dekripsi tier + plafon peminjam (izin ACL dari kontrak). Omzet tetap tidak bisa dibuka dari sini.</p>
+    <label>Alamat peminjam</label><input id="borrowerAddr" placeholder="0x…" />
+    <button id="viewTier" disabled>Dekripsi Tier + Plafon</button>
+    <p class="tier" id="tierOut"></p>
+    <label>Jumlah pinjaman yang diajukan (mUSD)</label><input id="loanAmt" type="number" min="0" value="1000" />
+    <button id="propose" disabled>Ajukan Pinjaman</button>
+    <button id="finalize" class="secondary" disabled>Finalisasi Pencairan (bukti KMS)</button>
+    <p>Kontrak menolak otomatis bila jumlah melebihi plafon terenkripsi.</p>
+  </section>
+  <section class="card">
+    <h2>🔍 Auditor</h2>
+    <p>Hanya bisa mendekripsi omzet bila peminjam memberi akses secara eksplisit.</p>
+    <label>Alamat peminjam</label><input id="auditBorrower" placeholder="0x…" />
+    <button id="auditDecrypt" disabled>Dekripsi Omzet (bila diizinkan)</button>
+    <p class="tier" id="auditOut"></p>
+    <p>Tier: A ≥5.000 mUSD/bln + 24 bln (plafon 10.000) · B ≥2.000 + 12 (5.000) · C ≥500 + 6 (1.000).</p>
+    <p id="deployInfo"></p>
+  </section>
+</main>
+<div id="log"><div id="logBox">Log siap.</div></div>
+</body>
+</html>
