@@ -1,0 +1,30 @@
+{
+  "description": "LayakSeal — confidential MSME credit eligibility on BSC testnet with Zama FHEVM",
+  "devDependencies": {
+    "@fhevm/hardhat-plugin-v3": "0.14.2",
+    "@fhevm/sdk": "0.14.10",
+    "@fhevm/solidity": "0.14.9",
+    "@nomicfoundation/hardhat-ethers": "^4.2.3",
+    "@nomicfoundation/hardhat-toolbox-mocha-ethers": "^4.0.0",
+    "chai": "^5.3.3",
+    "ethers": "^6.15.0",
+    "hardhat": "3.25.0",
+    "mocha": "^12.0.3",
+    "typescript": "^5.9.3",
+    "viem": "^2.55.19",
+    "vite": "^6.4.6",
+    "vite-plugin-singlefile": "^2.3.4"
+  },
+  "name": "layakseal",
+  "private": true,
+  "scripts": {
+    "compile": "hardhat compile",
+    "deploy:bscTestnet": "node --env-file=.env node_modules/hardhat/dist/src/cli.js run scripts/deploy.ts --network bscTestnet",
+    "test": "hardhat test",
+    "test:solidity": "hardhat test solidity",
+    "dev:frontend": "vite --config frontend/vite.config.ts",
+    "build:frontend": "vite build --config frontend/vite.config.ts"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}

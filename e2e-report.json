@@ -1,0 +1,72 @@
+{
+  "chainId": 97,
+  "contract": "0x81FAd564EBD7e6500587805FAB74b85DA824276A",
+  "token": "0xcc1a173cF37a433a20f97DD79ca4d8FaEd06AC41",
+  "borrower": "0xC52Dfd1E585F59c27f803263334E1b26AaADdD25",
+  "lender": "0x3172c61e8b26aC577E48F917E82dDf5ccc6aCb42",
+  "auditor": "0x302e8E30dbC26D62932588648ab5aC8d83ff8498",
+  "revenue": "6000",
+  "months": "30",
+  "tier": "3",
+  "ceilingMUSD": "10000.0",
+  "loanMUSD": "4000",
+  "deployerBalanceAfter": "0.0547209492",
+  "steps": [
+    {
+      "name": "pool",
+      "detail": "50000.0 mUSD",
+      "at": "2026-12-20T05:16:55.632Z"
+    },
+    {
+      "name": "submitProfile",
+      "detail": "encrypted revenue=6000 months=30 tx 0x6b5e4f14ce876928aad8984388715ebb335dba1c74fa19b33b69cdfdfbe2b01d",
+      "at": "2026-12-20T05:17:46.000Z"
+    },
+    {
+      "name": "lenderDecryptTier",
+      "detail": "tier=3 (3=A) ceiling=10000.0 mUSD",
+      "at": "2026-12-20T05:17:54.532Z"
+    },
+    {
+      "name": "aclCheck",
+      "detail": "canDecryptRevenue(lender)=false canDecryptTier(lender)=true canDecryptRevenue(auditor)=false",
+      "at": "2026-12-20T05:17:54.898Z"
+    },
+    {
+      "name": "lenderDecryptRevenueDenied",
+      "detail": "correctly rejected (User 0x3172c61e8b26aC577E48F917E82dDf5ccc6aCb42 is not authorized to decrypt handle 0x53f6fb822afff1d8a4c7e9e6c21e57d1ef)",
+      "at": "2026-12-20T05:17:55.504Z"
+    },
+    {
+      "name": "auditorDecryptRevenueBeforeGrantDenied",
+      "detail": "correctly rejected (User 0x302e8E30dbC26D62932588648ab5aC8d83ff8498 is not authorized to decrypt handle 0x53f6fb822afff1d8a4c7e9e6c21e57d1ef)",
+      "at": "2026-12-20T05:17:56.002Z"
+    },
+    {
+      "name": "grantAuditor",
+      "detail": "tx 0x3209cb7fbd5d592def20b004d1440f9d600820579cf91b01575007a18d64dadf",
+      "at": "2026-12-20T05:18:01.142Z"
+    },
+    {
+      "name": "auditorDecrypt",
+      "detail": "revenue=6000 months=30",
+      "at": "2026-12-20T05:18:09.727Z"
+    },
+    {
+      "name": "proposeLoan",
+      "detail": "4000 mUSD tx 0xf4b14623a3d29f2b60f9cdb2502a1f2ae8e743e6c6aeb8ad017f0a8c20660d5b",
+      "at": "2026-12-20T05:18:15.135Z"
+    },
+    {
+      "name": "finalizeDisburse",
+      "detail": "state=2 (2=Active) principal=4000.0 borrower mUSD 0.0 -> 4000.0 tx 0xc10591cb89ce1c5616da6925e01905cf19cc642c0e72335b7c533064e1fc7ac4",
+      "at": "2026-12-20T05:18:25.165Z"
+    },
+    {
+      "name": "repay",
+      "detail": "state=3 (3=Repaid) repaid=4000.0 pool=50000.0 mUSD tx 0xc0b12bcd2d226a1b37488fd19160c7f5df195dfb625a70fb8b80beac2b299ada",
+      "at": "2026-12-20T05:18:35.795Z"
+    }
+  ],
+  "finishedAt": "2026-12-20T05:18:35.916Z"
+}

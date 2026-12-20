@@ -1,0 +1,8 @@
+{
+  "chainId": 97,
+  "deployer": "0x28734319eEbfcF5557A8FDD5f8d9b460D4e2Ddc4",
+  "lender": "0x28734319eEbfcF5557A8FDD5f8d9b460D4e2Ddc4",
+  "mockStablecoin": "0xcc1a173cF37a433a20f97DD79ca4d8FaEd06AC41",
+  "layakSeal": "0x81FAd564EBD7e6500587805FAB74b85DA824276A",
+  "deployedAt": "2026-12-20T05:10:29.245Z"
+}

@@ -1,0 +1,15 @@
+node_modules/
+artifacts/
+cache/
+coverage/
+types/
+dist-frontend/
+dist-single/
+*.log
+.env
+.env.*
+!.env.example
+frontend/.env
+.e2e-wallets.json
+layakseal-demo.html
+layakseal-frontend-dist.zip
